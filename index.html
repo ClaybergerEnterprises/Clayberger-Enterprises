@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clayberger Enterprises | Premium Water Heater Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f172a;       /* Deep Luxury Slate */
+            --accent: #d4af37;        /* Premium Matte Gold */
+            --accent-hover: #b8962e;  /* Darker Gold */
+            --text-dark: #334155;     /* Charcoal text */
+            --text-light: #f8fafc;    /* Off-white text */
+            --bg-light: #fafafa;      /* Soft background */
+            --bg-card: #ffffff;       /* Pure white for cards */
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-radius: 0;
+            transition: var(--transition);
+            border: 1px solid var(--accent);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            color: var(--primary);
+            text-center: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(15, 23, 42, 0.98);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .brand-name span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 90px;
+            position: relative;
+            height: 75vh;
+            min-height: 550px;
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #cbd5e1;
+            font-weight: 300;
+            max-width: 650px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- ABOUT US SECTION --- */
+        .about {
+            padding: 100px 0;
+            background-color: var(--bg-card);
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-img-box {
+            position: relative;
+            border: 1px solid var(--accent);
+            padding: 15px;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 30px;
+        }
+
+        .service-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .service-info p {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .center-btn-box {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews {
+            padding: 100px 0;
+            background-color: var(--primary);
+            color: var(--text-light);
+        }
+
+        .reviews .section-title {
+            color: var(--text-light);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 40px;
+            position: relative;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            color: #cbd5e1;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* --- FAQS SECTION --- */
+        .faqs {
+            padding: 100px 0;
+            background-color: var(--bg-card);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 25px 0;
+        }
+
+        .faq-question {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .faq-question i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .faq-answer {
+            color: #64748b;
+            padding-left: 32px;
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0b101d;
+            color: var(--text-light);
+            padding: 80px 0 30px 0;
+            border-top: 2px solid var(--accent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-about h4, .footer-links h4, .footer-contact h4 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .footer-about p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-contact ul {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .footer-contact i {
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            color: #64748b;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .services-grid, .reviews-grid, .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid, .reviews-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                display: none; /* Desktop menu hidden for true responsive structure */
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="https://canva.link/79gl39uu4rvowan" alt="Clayberger Enterprises Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/150x55/0f172a/d4af37?text=Clayberger';">
+                <div class="brand-name">Clayberger <span>Enterprises</span></div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Rinnai Water Heater Services for Every Property in Milroy, PA
+</span></h1>
+                <p>From installation and precise repairs to maintenance, we provide complete Rinnai tankless water heater solutions with expert workmanship and attention to detail. Our 24/7 emergency support restores dependable hot water, improves system efficiency, prevents unexpected breakdowns, and maintains reliable performance.
+
+</p>
+                <div class="hero-btns">
+                    <a href="https://claybergerenterprises.com/" class="btn">Visit Website</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-text">
+                    <h2>Licensed Heating System Installation and Repair Specialists
+</h2>
+                    <p>Clayberger Enterprises provides professional Rinnai tankless water heater installation, repair, and maintenance services throughout Milroy, PA, for homes and businesses. From switching from a tank water heater to a Rinnai tankless system, we handle every project with a focus on proper system operation. Whether facing inconsistent hot water delivery, ignition faults, or fluctuating temperatures, our team identifies issues quickly and performs accurate repairs using proven troubleshooting methods.
+
+</p>
+                    <p>Every project begins with a careful system assessment to determine the most effective solution and restore reliable operation. We are available 24/7 for emergency support, providing prompt assistance when unexpected water heater problems occur. Our team works to keep systems operating properly through quality workmanship, accurate diagnostics, and professional service practices.
+
+</p>
+                    <div style="margin-top: 30px;">
+                        <a href="https://claybergerenterprises.com/about-us/" target="_blank" class="btn">Learn More About Us</a>
+                    </div>
+                </div>
+                <div class="about-img-box">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=800" alt="Luxury Utility Room" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Our team provides tankless water heater maintenance, new unit installation, and repair work for heating failures, leaking components, temperature fluctuations, and aging equipment. We support consistent hot water availability, improve energy efficienc
+
+</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://www.residencestyle.com/wp-content/uploads/2019/09/SIMPLE-AND-EXPEDITED-PROCESS.jpg" alt="Rinnai Tankless Water Heater" class="service-img" onerror="this.src='https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=600';">
+                    <div class="service-info">
+                        <h3>Rinnai Tankless Systems</h3>
+                        <p>Transition effortlessly to space-conscious, high-value smart water heating setups engineered for endless configurations.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://i.pinimg.com/originals/ad/3c/4c/ad3c4c93eae79caf7bc1d51831f680f5.jpg" alt="Water Heater Installation" class="service-img" onerror="this.src='https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=600';">
+                    <div class="service-info">
+                        <h3>Precision Installation</h3>
+                        <p>Perfect system execution ensuring flawless gas lines, ventilation, and strict code compliance alignment.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://gaswater.ru/upload/iblock/ad1/c7i2c768oi4vzlrh1uo50x9ouhtfqr12/electric-water-heaters.jpg" alt="Water Heater Repair" class="service-img" onerror="this.src='https://images.unsplash.com/photo-1621905252507-b354bc25edac?auto=format&fit=crop&q=80&w=600';">
+                    <div class="service-info">
+                        <h3>Diagnostic Repair & Care</h3>
+                        <p>Proactive restorations, system descaling, and optimization routines to maximize system longevity.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center-btn-box">
+                <a href="https://claybergerenterprises.com/services/" target="_blank" class="btn">Explore All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">Client Reviews</h2>
+            <p class="section-subtitle" style="color: #94a3b8;">What homeowners and real estate managers around Milroy say about our standard of service.</p>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Switched out an old tank for a clean Rinnai setup. Flawless aesthetics, instantly functional, and they left the basement cleaner than they found it."</p>
+                    <div class="reviewer-name">Marcus V. — Milroy</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Their prompt response to our system alert saved us from a cold weekend. Absolute professionals who explain the analytics of the system well."</p>
+                    <div class="reviewer-name">Julianne K. — PA</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"The craftmanship is top tier. The clean layout of piping, clean valve setup—it works beautifully and looks pristine."</p>
+                    <div class="reviewer-name">Harrison T. — Milroy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faqs">
+        <div class="container">
+            <h2 class="section-title">FaQs</h2>
+            <p class="section-subtitle">Essential technical updates on modern infrastructure enhancements.</p>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fa-solid fa-circle-chevron-right"></i> Why shift to a Rinnai tankless water heater?</div>
+                    <div class="faq-answer">Tankless variants warm structural water exclusively on-demand. This mitigates continuous stand-by energy loss, drops functional costs significantly, and occupies 80% less space.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fa-solid fa-circle-chevron-right"></i> How long do modern high-efficiency builds last?</div>
+                    <div class="faq-answer">With precise care and systemic structural maintenance, a premium tankless installation regularly operates optimally for up to 20 years.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fa-solid fa-circle-chevron-right"></i> What updates are required to execute a switch?</div>
+                    <div class="faq-answer">Most transformations require an inspection of existing gas infrastructure lines and modern dedicated venting configurations to ensure sustained safety profiles.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h4>Clayberger Enterprises</h4>
+                    <p>Providing pristine water luxury and dedicated heating architecture deployment to residential and commercial entities across Milroy and surrounding communities.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Information</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> 9 sims Ln, Milory, PA, 17036 USA</li>
+                        <li><i class="fa-solid fa-phone"></i> (717) 994-7293</li>
+                        <li><i class="fa-solid fa-envelope"></i> 
+                            <div>
+                                waterheaterservice10@verizon.net<br>
+                                waterheaterservice462@gmail.com
+                            </div>
+                        </li>
+                        <li><i class="fa-solid fa-clock"></i> Monday To Sunday: 24/7 Availability</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 The Ranking Geeks. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
